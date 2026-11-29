@@ -1,0 +1,26 @@
+id: fladder
+name: Fladder
+tagline:
+  en: A modern, smooth player for your Jellyfin library.
+  fr: Un lecteur moderne et fluide pour votre bibliothèque Jellyfin.
+description:
+  en: |
+    Fladder is another way to watch your Jellyfin library: a clean interface with
+    downloads, skip intro, subtitles and multiple profiles. It stores nothing itself;
+    you sign in with your Jellyfin account on first open.
+  fr: |
+    Fladder est une autre façon de regarder votre bibliothèque Jellyfin : une interface
+    épurée avec téléchargements, saut de générique, sous-titres et profils multiples.
+    Elle ne stocke rien elle-même ; connectez-vous avec votre compte Jellyfin à la
+    première ouverture.
+category: media
+developer: DonutWare
+website: https://github.com/DonutWare/Fladder
+main: fladder
+port: 80
+env:
+  BASE_URL:
+    label: { en: Jellyfin address, fr: Adresse de Jellyfin }
+    description:
+      en: Optional. The address of your Jellyfin, for example http://192.168.1.10:8096. Leave empty to choose the server at sign-in.
+      fr: Facultatif. L'adresse de votre Jellyfin, par exemple http://192.168.1.10:8096. Laissez vide pour choisir le serveur à la connexion.

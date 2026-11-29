@@ -1,0 +1,14 @@
+name: myspeed
+services:
+  myspeed:
+    image: germannewsmaker/myspeed:1.0.9
+    container_name: myspeed
+    restart: unless-stopped
+    ports:
+      - target: 5216
+        published: "5216"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /myspeed/data

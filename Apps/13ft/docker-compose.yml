@@ -1,0 +1,10 @@
+name: 13ft
+services:
+  13ft:
+    image: ghcr.io/wasi-master/13ft:0.5.0
+    container_name: 13ft
+    restart: unless-stopped
+    ports:
+      - target: 5000
+        published: "5013"
+        protocol: tcp

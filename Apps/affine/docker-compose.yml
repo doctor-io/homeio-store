@@ -1,0 +1,78 @@
+name: affine
+services:
+  affine:
+    image: ghcr.io/toeverything/affine:0.27.4
+    container_name: affine
+    restart: unless-stopped
+    # The database password is made by the database on first start and kept in the
+    # secrets folder. Migrations run before every start, so updates apply on their own.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        export DATABASE_URL="postgresql://affine:$$(cat /secrets/db_pass)@affine-db:5432/affine"
+        node ./scripts/self-host-predeploy.js && exec docker-entrypoint.sh node ./dist/main.js
+    environment:
+      REDIS_SERVER_HOST: affine-redis
+      DEPLOYMENT_TYPE: selfhosted
+    ports:
+      - target: 3010
+        published: "3012"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/storage
+        target: /root/.affine/storage
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /root/.affine/config
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+    depends_on:
+      affine-db:
+        condition: service_healthy
+      affine-redis:
+        condition: service_healthy
+
+  # Only reachable from this stack, with a password of its own.
+  affine-db:
+    image: pgvector/pgvector:0.8.1-pg16
+    container_name: affine-db
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        f=/secrets/db_pass
+        if [ ! -s "$$f" ]; then
+          read -r a < /proc/sys/kernel/random/uuid
+          printf '%s' "$$a" | tr -d - > "$$f"
+        fi
+        chmod 644 "$$f"
+        export POSTGRES_PASSWORD="$$(cat $$f)"
+        exec docker-entrypoint.sh postgres
+    environment:
+      POSTGRES_DB: affine
+      POSTGRES_USER: affine
+      POSTGRES_INITDB_ARGS: --data-checksums
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/db
+        target: /var/lib/postgresql/data
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U affine -d affine"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  affine-redis:
+    image: redis:8.8.3-alpine
+    container_name: affine-redis
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

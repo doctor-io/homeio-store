@@ -1,0 +1,21 @@
+id: affine
+name: AFFiNE
+tagline:
+  en: Docs, whiteboards and databases in one workspace.
+  fr: Documents, tableaux blancs et bases de données dans un même espace.
+description:
+  en: |
+    AFFiNE mixes a document editor, an infinite whiteboard and simple databases, so a
+    page can turn into a canvas and back. Work alone or invite others, and use the
+    desktop and mobile apps against your own server. The first person to open it creates
+    the admin account.
+  fr: |
+    AFFiNE réunit un éditeur de documents, un tableau blanc infini et des bases de
+    données simples : une page peut devenir un canevas et inversement. Travaillez seul
+    ou invitez d'autres personnes, et utilisez les apps bureau et mobile avec votre
+    propre serveur. La première personne qui l'ouvre crée le compte administrateur.
+category: productivity
+developer: toeverything
+website: https://affine.pro
+main: affine
+port: 3010

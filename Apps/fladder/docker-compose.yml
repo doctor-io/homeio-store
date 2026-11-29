@@ -1,0 +1,13 @@
+name: fladder
+services:
+  fladder:
+    image: ghcr.io/donutware/fladder:v0.12.1
+    container_name: fladder
+    restart: unless-stopped
+    environment:
+      # Optional: lock Fladder to one Jellyfin server, for example http://192.168.1.10:8096.
+      BASE_URL: ${BASE_URL:-}
+    ports:
+      - target: 80
+        published: "8104"
+        protocol: tcp

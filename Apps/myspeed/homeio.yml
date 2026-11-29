@@ -1,0 +1,21 @@
+id: myspeed
+name: MySpeed
+tagline:
+  en: Test your internet speed on a schedule and see the trend.
+  fr: Testez votre débit internet régulièrement et suivez son évolution.
+description:
+  en: |
+    MySpeed runs internet speed tests on its own, as often as you choose, and keeps up
+    to 30 days of results in charts. Check whether your provider delivers what you pay
+    for and get notified when the connection drops. Set a password in its settings on
+    first open.
+  fr: |
+    MySpeed lance des tests de débit tout seul, aussi souvent que vous le voulez, et
+    garde jusqu'à 30 jours de résultats en graphiques. Vérifiez que votre fournisseur
+    livre ce que vous payez et soyez prévenu quand la connexion tombe. Définissez un mot
+    de passe dans ses réglages à la première ouverture.
+category: networking
+developer: gnmyt
+website: https://myspeed.dev
+main: myspeed
+port: 5216

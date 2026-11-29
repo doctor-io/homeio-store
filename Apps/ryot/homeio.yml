@@ -1,0 +1,22 @@
+id: ryot
+name: Ryot
+tagline:
+  en: Track the books, shows, games and workouts in your life.
+  fr: Suivez les livres, séries, jeux et séances de sport de votre vie.
+description:
+  en: |
+    Ryot (Roll Your Own Tracker) keeps one history of everything you read, watch, play
+    and listen to, plus your workouts and body measurements, with statistics and a
+    calendar of what is coming out. It can import from Goodreads, Trakt, Letterboxd and
+    more. The first person to sign up becomes the admin.
+  fr: |
+    Ryot (Roll Your Own Tracker) tient un seul historique de tout ce que vous lisez,
+    regardez, jouez et écoutez, ainsi que vos séances de sport et mensurations, avec des
+    statistiques et un calendrier des sorties à venir. Il importe depuis Goodreads,
+    Trakt, Letterboxd et d'autres. La première personne qui s'inscrit devient
+    administratrice.
+category: productivity
+developer: IgnisDA
+website: https://ryot.io
+main: ryot
+port: 8000

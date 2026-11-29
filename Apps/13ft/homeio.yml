@@ -1,0 +1,20 @@
+id: 13ft
+name: 13ft Ladder
+tagline:
+  en: Read articles without paywalls, popups or trackers.
+  fr: Lisez les articles sans paywall, popups ni traqueurs.
+description:
+  en: |
+    13ft Ladder fetches a web page the way a search engine sees it and shows you a clean
+    copy, without the paywall, cookie banners and trackers. Paste a link, or put the app's
+    address in front of any URL. It has no accounts, so keep it on your home network.
+  fr: |
+    13ft Ladder récupère une page web comme la voit un moteur de recherche et vous en
+    montre une copie propre, sans paywall, bannières de cookies ni traqueurs. Collez un
+    lien, ou placez l'adresse de l'app devant n'importe quelle URL. Elle n'a pas de
+    comptes : gardez-la sur votre réseau local.
+category: productivity
+developer: wasi-master
+website: https://github.com/wasi-master/13ft
+main: 13ft
+port: 5000

@@ -1,0 +1,64 @@
+name: ryot
+services:
+  ryot:
+    image: ghcr.io/ignisda/ryot:v10.6.0
+    container_name: ryot
+    restart: unless-stopped
+    # Both secrets are made by the database on first start and kept in the secrets
+    # folder, so every install has its own; the app only reads them.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        export SERVER_ADMIN_ACCESS_TOKEN="$$(cat /secrets/admin_token)"
+        export DATABASE_URL="postgres://ryot:$$(cat /secrets/db_pass)@ryot-db:5432/ryot"
+        exec docker-entrypoint.sh /usr/local/bin/run-container.sh
+    environment:
+      TZ: ${TZ:-Etc/UTC}
+    ports:
+      - target: 8000
+        published: "8102"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+    depends_on:
+      ryot-db:
+        condition: service_healthy
+
+  # Only reachable from this stack, with a password of its own.
+  ryot-db:
+    image: postgres:17.11-alpine
+    container_name: ryot-db
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        f=/secrets/db_pass
+        if [ ! -s "$$f" ]; then
+          read -r a < /proc/sys/kernel/random/uuid
+          printf '%s' "$$a" | tr -d - > "$$f"
+        fi
+        if [ ! -s /secrets/admin_token ]; then
+          read -r a < /proc/sys/kernel/random/uuid
+          read -r b < /proc/sys/kernel/random/uuid
+          printf '%s%s' "$$a" "$$b" | tr -d - > /secrets/admin_token
+        fi
+        chmod 644 /secrets/db_pass /secrets/admin_token
+        export POSTGRES_PASSWORD="$$(cat $$f)"
+        exec docker-entrypoint.sh postgres
+    environment:
+      POSTGRES_DB: ryot
+      POSTGRES_USER: ryot
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/db
+        target: /var/lib/postgresql/data
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ryot -d ryot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
