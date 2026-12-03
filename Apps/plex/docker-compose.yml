@@ -1,0 +1,29 @@
+name: plex
+services:
+  plex:
+    image: plexinc/pms-docker:1.43.6.11212-fa660d0cd
+    container_name: plex
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      PLEX_UID: "1000"
+      PLEX_GID: "1000"
+      # One-time token from plex.tv/claim (valid 4 minutes) links the server to your account.
+      PLEX_CLAIM: ${PLEX_CLAIM:-}
+      # Bridge network: the server only knows its container IP, so TVs on the LAN
+      # need the server's real address to connect directly instead of through the relay.
+      ADVERTISE_IP: ${ADVERTISE_IP:-}
+    ports:
+      - target: 32400
+        published: "32400"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/$AppID/transcode
+        target: /transcode
+      - type: bind
+        source: /DATA/Media
+        target: /data

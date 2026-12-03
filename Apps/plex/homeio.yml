@@ -1,0 +1,34 @@
+id: plex
+name: Plex
+tagline:
+  en: Your media library on every TV, phone and browser.
+  fr: Votre médiathèque sur toutes vos TV, téléphones et navigateurs.
+description:
+  en: |
+    Plex Media Server organises your films, series, music and photos with posters and
+    details, and streams them to the Plex app, which is built into most smart TVs
+    (Samsung, LG, Android TV), consoles and phones. It needs a free Plex account.
+    Put your files in the Media folder of your server, then open Plex and sign in.
+  fr: |
+    Plex Media Server range vos films, séries, musique et photos avec affiches et détails,
+    et les diffuse vers l'app Plex, présente sur la plupart des TV connectées (Samsung,
+    LG, Android TV), consoles et téléphones. Un compte Plex gratuit est nécessaire.
+    Placez vos fichiers dans le dossier Media de votre serveur, puis ouvrez Plex et
+    connectez-vous.
+category: media
+developer: Plex
+website: https://www.plex.tv
+main: plex
+port: 32400
+index: /web
+env:
+  PLEX_CLAIM:
+    label: { en: Claim token, fr: Jeton de liaison }
+    description:
+      en: Get it at plex.tv/claim right before installing (it expires after 4 minutes). It links this server to your Plex account.
+      fr: À récupérer sur plex.tv/claim juste avant l'installation (il expire au bout de 4 minutes). Il lie ce serveur à votre compte Plex.
+  ADVERTISE_IP:
+    label: { en: Server address, fr: Adresse du serveur }
+    description:
+      en: "The address your TV uses to reach this server, e.g. http://192.168.1.38:32400. Without it, TVs may stream through Plex's slow relay."
+      fr: "L'adresse que votre TV utilise pour joindre ce serveur, par ex. http://192.168.1.38:32400. Sans elle, les TV risquent de passer par le relais lent de Plex."
