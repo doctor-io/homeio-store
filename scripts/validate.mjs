@@ -47,7 +47,7 @@ for (const id of appIds) {
     ? readdirSync(path.join(dir, "screenshots")).filter((f) => f.endsWith(".webp"))
     : [];
   if (shots.length > 3) fail(id, `${shots.length} screenshots, 3 at most`);
-  if (shots.length === 0) warnings.push(`${id}: no screenshots yet`);
+  if (shots.length < 3) warnings.push(`${id}: ${shots.length} screenshot(s), 3 expected`);
 
   const services = compose.services ?? {};
   const main = services[meta.main];

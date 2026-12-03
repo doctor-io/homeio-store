@@ -10,7 +10,7 @@ Apps/<id>/
   homeio.yml              what the store shows
   docker-compose.yml      what gets installed
   icon.svg|png|webp
-  screenshots/1-3.webp    up to three
+  screenshots/1-3.webp    three
   .no-smoke               optional: heavy app, static checks only
 ```
 
