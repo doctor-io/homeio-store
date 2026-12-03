@@ -1,0 +1,23 @@
+id: beszel
+name: Beszel
+tagline:
+  en: Watch CPU, memory, disks and containers on all your servers.
+  fr: Surveillez processeur, mémoire, disques et conteneurs de tous vos serveurs.
+description:
+  en: |
+    Beszel is a lightweight server monitor. This is the hub: add a system in its
+    dashboard and it gives you the one-line command to run its small agent there. You
+    then get history charts for CPU, memory, disks, network, temperatures and each
+    Docker container, with alerts when a value crosses a threshold. Create the admin
+    account on first open.
+  fr: |
+    Beszel est un moniteur de serveurs léger. Ceci est le hub : ajoutez un système dans
+    son tableau de bord et il vous donne la commande d'une ligne pour y lancer son petit
+    agent. Vous obtenez ensuite l'historique du processeur, de la mémoire, des disques,
+    du réseau, des températures et de chaque conteneur Docker, avec des alertes quand
+    une valeur dépasse un seuil. Créez le compte administrateur à la première ouverture.
+category: development
+developer: henrygd
+website: https://beszel.dev
+main: beszel
+port: 8090
