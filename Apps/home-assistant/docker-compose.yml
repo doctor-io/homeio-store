@@ -4,6 +4,13 @@ services:
     image: ghcr.io/home-assistant/home-assistant:2026.10.0
     container_name: home-assistant
     restart: unless-stopped
+    # Discovery (mDNS, SSDP, HomeKit, Cast) needs the host network, as the official
+    # container install does. Matter Server, go2rtc and Eufy Security from this store
+    # are then reachable at 127.0.0.1.
+    network_mode: host
+    environment:
+      TZ: ${TZ:-UTC}
+    # Declared for Homeio (web UI and port check); host networking ignores the mapping.
     ports:
       - target: 8123
         published: "8123"
