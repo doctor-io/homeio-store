@@ -1,0 +1,50 @@
+id: eufy-security
+name: "Eufy Security"
+tagline:
+  en: "Your eufy cameras, doorbells and locks in Home Assistant."
+  fr: "Vos caméras, sonnettes et serrures eufy dans Home Assistant."
+description:
+  en: |
+    eufy-security-ws connects to your eufy account and gives Home Assistant your cameras,
+    doorbells, sensors, alarms and locks, with motion and person events and live video through
+    go2rtc. It has no page of its own: install the Eufy Security integration from HACS in Home
+    Assistant and give it this server's address and port 3000. Each start signs out every other
+    session of the account, so create a second eufy account, share your devices with it as admin,
+    sign in once in the eufy app, and use that account here. Turn on push notifications in the
+    eufy app: events come from them. A captcha or 2FA code is entered in the integration. The
+    bridge has no login and uses the host network, so keep it on your home network. Upstream
+    has moved on to a new library and this server is no longer developed, but it is still what
+    the Home Assistant integration uses.
+  fr: |
+    eufy-security-ws se connecte à votre compte eufy et donne à Home Assistant vos caméras,
+    sonnettes, capteurs, alarmes et serrures, avec les événements de mouvement et de personne et
+    la vidéo en direct via go2rtc. Il n'a pas de page : installez l'intégration Eufy Security
+    depuis HACS dans Home Assistant et donnez-lui l'adresse de ce serveur et le port 3000. Chaque
+    démarrage déconnecte toutes les autres sessions du compte : créez un second compte eufy,
+    partagez-lui vos appareils en administrateur, connectez-vous une fois dans l'app eufy, et
+    utilisez ce compte ici. Activez les notifications push dans l'app eufy : les événements en
+    viennent. Un captcha ou un code 2FA se saisit dans l'intégration. Le pont n'a pas de
+    connexion et utilise le réseau de l'hôte : gardez-le sur votre réseau local. Le projet est
+    passé à une nouvelle bibliothèque et ce serveur n'évolue plus, mais c'est toujours celui
+    qu'utilise l'intégration Home Assistant.
+category: home
+developer: "bropat"
+website: https://github.com/bropat/eufy-security-ws
+main: eufy-security
+port: 3000
+env:
+  USERNAME:
+    label: { en: eufy account email, fr: E-mail du compte eufy }
+    description:
+      en: A second account your devices are shared with, not your main one (each start signs out the others).
+      fr: Un second compte avec qui vos appareils sont partagés, pas votre compte principal (chaque démarrage déconnecte les autres).
+  PASSWORD:
+    label: { en: eufy account password, fr: Mot de passe du compte eufy }
+    description:
+      en: Password of that second account.
+      fr: Mot de passe de ce second compte.
+  COUNTRY:
+    label: { en: Country, fr: Pays }
+    description:
+      en: "Two-letter code of the account's country, e.g. FR, DE, GB, US. A wrong one finds no devices."
+      fr: "Code à deux lettres du pays du compte, par ex. FR, DE, GB, US. Un mauvais pays ne trouve aucun appareil."

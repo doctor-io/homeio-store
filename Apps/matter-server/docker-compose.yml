@@ -1,0 +1,23 @@
+name: matter-server
+services:
+  matter-server:
+    image: ghcr.io/matter-js/matterjs-server:1.6.1
+    container_name: matter-server
+    restart: unless-stopped
+    # Matter finds and talks to devices over mDNS and IPv6 on the local network:
+    # host networking is the only setup the project supports in a container.
+    network_mode: host
+    read_only: true
+    # The image runs unprivileged as 1000:1000; Homeio chowns the data folder to it.
+    user: "1000:1000"
+    environment:
+      TZ: ${TZ:-UTC}
+    # Declared for Homeio (web UI and port check); host networking ignores the mapping.
+    ports:
+      - target: 5580
+        published: "5580"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data

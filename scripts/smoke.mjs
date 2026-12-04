@@ -94,12 +94,15 @@ let failed = 0;
 for (const id of ids) {
   const meta = yaml.load(readFileSync(path.join(root, "Apps", id, "homeio.yml"), "utf8"));
   const tmp = mkdtempSync(path.join(os.tmpdir(), `homeio-store-${id}-`));
-  const hostPort = await freePort(29000);
   const project = `homeio-smoke-${id}`;
+  const original = readFileSync(path.join(root, "Apps", id, "docker-compose.yml"), "utf8");
+  // On the host network the app binds its own port and the mapping is ignored.
+  const hostNetwork = yaml.load(original).services?.[meta.main]?.network_mode === "host";
+  const hostPort = hostNetwork ? meta.port : await freePort(29000);
 
   // Bind mounts go to a temp folder and the web port moves out of the way, so
   // the test cannot collide with anything already running on this machine.
-  const compose = readFileSync(path.join(root, "Apps", id, "docker-compose.yml"), "utf8")
+  const compose = original
     .replaceAll("/DATA/AppData", tmp)
     .replace(/published: "\d+"/, `published: "${hostPort}"`)
     .replace(/^\s*container_name: .*\n/m, "");

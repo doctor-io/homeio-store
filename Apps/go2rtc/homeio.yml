@@ -1,0 +1,39 @@
+id: go2rtc
+name: "go2rtc"
+tagline:
+  en: "Every camera stream, live in the browser."
+  fr: "Tous les flux de caméras, en direct dans le navigateur."
+description:
+  en: |
+    go2rtc takes the streams of your cameras and doorbells (RTSP, ONVIF, HomeKit, Tapo, Ring,
+    Eufy...) and serves them again as WebRTC, RTSP, HLS or MJPEG with almost no delay. Home
+    Assistant, Frigate and the Eufy Security integration use it to show live video. Add streams
+    from the Config tab of its page. The page and the RTSP restream ask for the username and
+    password below; leave the password empty and one is generated into password.txt in the
+    app's folder. Apps on the host network of the same server reach it at 127.0.0.1 without a password. It
+    uses the host network: ports 1984, 8554 and 8555 must be free on the server.
+  fr: |
+    go2rtc récupère les flux de vos caméras et sonnettes (RTSP, ONVIF, HomeKit, Tapo, Ring,
+    Eufy...) et les rediffuse en WebRTC, RTSP, HLS ou MJPEG avec un délai minime. Home Assistant,
+    Frigate et l'intégration Eufy Security s'en servent pour la vidéo en direct. Ajoutez les flux
+    depuis l'onglet Config de sa page. La page et la rediffusion RTSP demandent l'identifiant et
+    le mot de passe ci-dessous ; laissez le mot de passe vide et il est généré dans password.txt,
+    dans le dossier de l'app. Les apps du même serveur en réseau hôte le joignent via 127.0.0.1
+    sans mot de passe. Il utilise le réseau de l'hôte : les ports 1984, 8554 et 8555 doivent être
+    libres sur le serveur.
+category: home
+developer: "AlexxIT"
+website: https://github.com/AlexxIT/go2rtc
+main: go2rtc
+port: 1984
+env:
+  GO2RTC_USERNAME:
+    label: { en: Username, fr: Identifiant }
+    description:
+      en: Asked by the web page and the RTSP restream.
+      fr: Demandé par la page web et la rediffusion RTSP.
+  GO2RTC_PASSWORD:
+    label: { en: Password, fr: Mot de passe }
+    description:
+      en: Leave empty to get a random one, saved in password.txt in the app's folder.
+      fr: Laissez vide pour en obtenir un au hasard, enregistré dans password.txt dans le dossier de l'app.

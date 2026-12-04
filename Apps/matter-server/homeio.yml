@@ -1,0 +1,28 @@
+id: matter-server
+name: "Matter Server"
+tagline:
+  en: "Matter and Thread devices for Home Assistant."
+  fr: "Les appareils Matter et Thread pour Home Assistant."
+description:
+  en: |
+    The Open Home Foundation Matter Server is the controller Home Assistant uses for Matter
+    plugs, bulbs, sensors and locks, over Wi-Fi or Thread. It is the certified matter.js
+    rewrite that replaced the Python server, and it reads that server's data on first start.
+    In Home Assistant, add the Matter integration and point it to ws://<server address>:5580/ws,
+    then add devices from the Home Assistant phone app. The page shows the dashboard of your
+    Matter network. It has no login and uses the host network, so keep it on your home network.
+    Thread devices also need a Thread border router and IPv6 on your network.
+  fr: |
+    L'Open Home Foundation Matter Server est le contrôleur qu'utilise Home Assistant pour les
+    prises, ampoules, capteurs et serrures Matter, en Wi-Fi ou en Thread. C'est la réécriture
+    certifiée en matter.js qui a remplacé le serveur Python, et il reprend ses données au premier
+    démarrage. Dans Home Assistant, ajoutez l'intégration Matter avec l'adresse
+    ws://<adresse du serveur>:5580/ws, puis ajoutez les appareils depuis l'app mobile Home Assistant.
+    La page affiche le tableau de bord de votre réseau Matter. Il n'a pas de connexion et utilise
+    le réseau de l'hôte : gardez-le sur votre réseau local. Les appareils Thread demandent aussi
+    un routeur de bordure Thread et l'IPv6 sur votre réseau.
+category: home
+developer: "Open Home Foundation"
+website: https://github.com/matter-js/matterjs-server
+main: matter-server
+port: 5580

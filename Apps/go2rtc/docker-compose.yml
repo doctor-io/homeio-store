@@ -1,0 +1,49 @@
+name: go2rtc
+services:
+  go2rtc:
+    image: alexxit/go2rtc:1.10.0
+    container_name: go2rtc
+    restart: unless-stopped
+    # WebRTC, HomeKit and UDP cameras need the host network (official compose).
+    network_mode: host
+    environment:
+      TZ: ${TZ:-UTC}
+      GO2RTC_USERNAME: ${GO2RTC_USERNAME:-admin}
+      GO2RTC_PASSWORD: ${GO2RTC_PASSWORD:-}
+    # go2rtc listens without a password by default, and its web UI edits a config that can
+    # run commands. First start writes a config that reads the login from the environment;
+    # with no password typed, one is generated per install into password.txt.
+    entrypoint: ["/sbin/tini", "--", "/bin/sh", "-c"]
+    command:
+      - |
+        if [ ! -f /config/go2rtc.yaml ]; then
+          printf '%s\n' 'api:' '  username: $${GO2RTC_USERNAME}' '  password: $${GO2RTC_PASSWORD}' \
+            'rtsp:' '  username: $${GO2RTC_USERNAME}' '  password: $${GO2RTC_PASSWORD}' > /config/go2rtc.yaml
+        fi
+        if [ -z "$$GO2RTC_PASSWORD" ]; then
+          if [ ! -s /config/password.txt ]; then
+            read -r p < /proc/sys/kernel/random/uuid
+            echo "$$p" > /config/password.txt
+          fi
+          export GO2RTC_PASSWORD="$$(cat /config/password.txt)"
+        fi
+        exec go2rtc -config /config/go2rtc.yaml
+    # Declared for Homeio (web UI and port check); host networking ignores the mapping.
+    # 1984 web UI and API, 8554 RTSP, 8555 WebRTC.
+    ports:
+      - target: 1984
+        published: "1984"
+        protocol: tcp
+      - target: 8554
+        published: "8554"
+        protocol: tcp
+      - target: 8555
+        published: "8555"
+        protocol: tcp
+      - target: 8555
+        published: "8555"
+        protocol: udp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config

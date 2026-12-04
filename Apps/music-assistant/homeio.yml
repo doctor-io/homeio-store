@@ -1,0 +1,27 @@
+id: music-assistant
+name: "Music Assistant"
+tagline:
+  en: "All your music, on every speaker in the house."
+  fr: "Toute votre musique, sur toutes les enceintes de la maison."
+description:
+  en: |
+    Music Assistant brings your own files and your streaming services (Spotify, Tidal, Qobuz,
+    YouTube Music, Plex, Jellyfin, radio...) into one library, and plays it on Sonos, AirPlay,
+    Google Cast, Squeezebox, DLNA and Home Assistant speakers, alone or grouped. The first
+    visit creates the admin account. Your Media folder is mounted read-only at /media: add it
+    as a Local Files source. It uses the host network to find speakers, so ports 8095 and 8097
+    must be free on the server. Home Assistant connects to it with the Music Assistant
+    integration.
+  fr: |
+    Music Assistant réunit vos fichiers et vos services de streaming (Spotify, Tidal, Qobuz,
+    YouTube Music, Plex, Jellyfin, radios...) dans une seule bibliothèque, et la joue sur les
+    enceintes Sonos, AirPlay, Google Cast, Squeezebox, DLNA et Home Assistant, seules ou
+    groupées. La première visite crée le compte administrateur. Votre dossier Media est monté
+    en lecture seule dans /media : ajoutez-le comme source Fichiers locaux. Il utilise le réseau
+    de l'hôte pour trouver les enceintes, les ports 8095 et 8097 doivent donc être libres sur le
+    serveur. Home Assistant s'y connecte avec l'intégration Music Assistant.
+category: media
+developer: "Open Home Foundation"
+website: https://www.music-assistant.io
+main: music-assistant
+port: 8095

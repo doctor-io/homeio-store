@@ -1,0 +1,26 @@
+name: eufy-security
+services:
+  eufy-security:
+    image: bropat/eufy-security-ws:3.1.0
+    container_name: eufy-security
+    restart: unless-stopped
+    # Stations are found on the LAN by UDP broadcast; without the host network the
+    # bridge falls back to cloud discovery (official recommendation).
+    network_mode: host
+    environment:
+      TZ: ${TZ:-UTC}
+      # The image refuses to start without an account.
+      USERNAME: ${USERNAME:-}
+      PASSWORD: ${PASSWORD:-}
+      COUNTRY: ${COUNTRY:-US}
+      TRUSTED_DEVICE_NAME: homeio
+      PORT: "3000"
+    # Declared for Homeio (port check); host networking ignores the mapping.
+    ports:
+      - target: 3000
+        published: "3000"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
