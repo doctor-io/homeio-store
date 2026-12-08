@@ -1,0 +1,19 @@
+name: tapedeck
+services:
+  tapedeck:
+    image: ghcr.io/toolcallsdev/tapedeck:0.2.1
+    container_name: tapedeck
+    restart: unless-stopped
+    # Homeio hands both folders to this user; songs it saves belong to the same user as Navidrome's.
+    user: "1000:1000"
+    ports:
+      - target: 4540
+        published: "4540"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+      - type: bind
+        source: /DATA/Media/Music
+        target: /music
