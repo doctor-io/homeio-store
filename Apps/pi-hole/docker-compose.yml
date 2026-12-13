@@ -1,0 +1,41 @@
+name: pi-hole
+services:
+  pi-hole:
+    image: pihole/pihole:2026.11.0
+    container_name: pi-hole
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      PIHOLE_PASSWORD: ${PIHOLE_PASSWORD:-}
+      # Answer queries from the whole network, not only from the container's own subnet.
+      FTLCONF_dns_listeningMode: all
+    # An empty FTLCONF_webserver_api_password would leave the admin page open, so the
+    # password is set here: the one typed at install, or one generated per install.
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        if [ -z "$$PIHOLE_PASSWORD" ]; then
+          f=/etc/pihole/password.txt
+          if [ ! -s "$$f" ]; then
+            read -r p < /proc/sys/kernel/random/uuid
+            echo "$${p%%-*}$${p##*-}" > "$$f"
+          fi
+          PIHOLE_PASSWORD="$$(cat $$f)"
+        fi
+        export FTLCONF_webserver_api_password="$$PIHOLE_PASSWORD"
+        unset PIHOLE_PASSWORD
+        exec start.sh
+    ports:
+      - target: 80
+        published: "8053"
+        protocol: tcp
+      - target: 53
+        published: "53"
+        protocol: tcp
+      - target: 53
+        published: "53"
+        protocol: udp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/etc-pihole
+        target: /etc/pihole

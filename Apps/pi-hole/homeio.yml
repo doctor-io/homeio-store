@@ -1,0 +1,35 @@
+id: pi-hole
+name: Pi-hole
+tagline:
+  en: Block ads and trackers for every device at home.
+  fr: Bloquez pubs et traqueurs sur tous les appareils de la maison.
+description:
+  en: |
+    Pi-hole answers your network's DNS requests and refuses the ones that lead to ads,
+    trackers and known malware, for every phone, TV and computer at once, with no app to
+    install on them. Once it runs, set your server's address as the DNS server in your
+    router, or on one device to try it first. The admin page asks for the password below;
+    leave it empty and one is generated into password.txt in the app's folder. Pi-hole needs
+    port 53 on the server: on Ubuntu, systemd-resolved holds it until you turn off its stub
+    listener, and the install stops with "Port 53 is already in use".
+  fr: |
+    Pi-hole répond aux requêtes DNS de votre réseau et refuse celles qui mènent aux pubs,
+    aux traqueurs et aux logiciels malveillants connus, pour tous les téléphones, TV et
+    ordinateurs à la fois, sans rien installer dessus. Une fois lancé, indiquez l'adresse de
+    votre serveur comme serveur DNS dans votre box, ou sur un seul appareil pour essayer.
+    La page d'administration demande le mot de passe ci-dessous ; laissez-le vide et il est
+    généré dans password.txt, dans le dossier de l'app. Pi-hole a besoin du port 53 du
+    serveur : sur Ubuntu, systemd-resolved le garde tant que son écouteur local n'est pas
+    désactivé, et l'installation s'arrête avec « Port 53 is already in use ».
+category: networking
+developer: Pi-hole
+website: https://pi-hole.net
+main: pi-hole
+port: 80
+index: /admin
+env:
+  PIHOLE_PASSWORD:
+    label: { en: Admin password, fr: Mot de passe admin }
+    description:
+      en: For the admin page. Leave empty to get a random one, saved in password.txt in the app's folder.
+      fr: Pour la page d'administration. Laissez vide pour en obtenir un au hasard, enregistré dans password.txt dans le dossier de l'app.
