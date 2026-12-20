@@ -1,0 +1,23 @@
+id: firefly-iii
+name: Firefly III
+tagline:
+  en: Track your money, budgets and bills in one place.
+  fr: Suivez votre argent, vos budgets et vos factures au même endroit.
+description:
+  en: |
+    Firefly III is a personal finance manager. Record your accounts, income and spending,
+    split them into budgets and categories, follow bills and piggy banks, and read clear
+    reports of where the money goes. Statements can be imported with the separate Data
+    Importer. The first person to open it registers and becomes the owner; registration
+    then closes for everyone else.
+  fr: |
+    Firefly III est un gestionnaire de finances personnelles. Notez vos comptes, revenus et
+    dépenses, répartissez-les en budgets et catégories, suivez factures et tirelires, et
+    lisez des rapports clairs sur où part l'argent. Les relevés s'importent avec le Data
+    Importer, à part. La première personne qui l'ouvre s'inscrit et devient propriétaire ;
+    l'inscription se ferme ensuite pour tous les autres.
+category: finance
+developer: James Cole
+website: https://www.firefly-iii.org
+main: firefly-iii
+port: 8080

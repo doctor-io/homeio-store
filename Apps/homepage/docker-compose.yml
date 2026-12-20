@@ -1,0 +1,19 @@
+name: homepage
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.10.0
+    container_name: homepage
+    restart: unless-stopped
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      # Reached by the server's address, whatever it is, so any host is accepted.
+      HOMEPAGE_ALLOWED_HOSTS: "*"
+    ports:
+      - target: 3000
+        published: "8106"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /app/config

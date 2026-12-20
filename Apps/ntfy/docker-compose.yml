@@ -1,0 +1,37 @@
+name: ntfy
+services:
+  ntfy:
+    image: binwiederhier/ntfy:v2.38.4
+    container_name: ntfy
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      TZ: ${TZ:-UTC}
+      NTFY_ADMIN_PASSWORD: ${NTFY_ADMIN_PASSWORD:-}
+      NTFY_CACHE_FILE: /var/lib/ntfy/cache.db
+      NTFY_AUTH_FILE: /var/lib/ntfy/auth.db
+      NTFY_ENABLE_LOGIN: "true"
+      # ntfy is open to anyone by default: here nothing can be read or sent without a login.
+      NTFY_AUTH_DEFAULT_ACCESS: deny-all
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        d=/var/lib/ntfy
+        if [ -z "$$NTFY_ADMIN_PASSWORD" ]; then
+          if [ ! -s "$$d/password.txt" ]; then
+            read -r p < /proc/sys/kernel/random/uuid
+            echo "$${p%%-*}$${p##*-}" > "$$d/password.txt"
+          fi
+          NTFY_ADMIN_PASSWORD="$$(cat $$d/password.txt)"
+        fi
+        export NTFY_AUTH_USERS="admin:$$(printf '%s\n%s\n' "$$NTFY_ADMIN_PASSWORD" "$$NTFY_ADMIN_PASSWORD" | ntfy user hash):admin"
+        unset NTFY_ADMIN_PASSWORD
+        exec ntfy serve
+    ports:
+      - target: 80
+        published: "8109"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /var/lib/ntfy

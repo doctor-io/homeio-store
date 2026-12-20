@@ -1,0 +1,59 @@
+name: adguard-home
+services:
+  adguard-home:
+    image: adguard/adguardhome:v1.0.2
+    container_name: adguard-home
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      # Read by adguard-home-setup only; declared here so the install asks for it.
+      ADGUARD_PASSWORD: ${ADGUARD_PASSWORD:-}
+    ports:
+      - target: 3000
+        published: "8111"
+        protocol: tcp
+      - target: 53
+        published: "53"
+        protocol: tcp
+      - target: 53
+        published: "53"
+        protocol: udp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/work
+        target: /opt/adguardhome/work
+      - type: bind
+        source: /DATA/AppData/$AppID/conf
+        target: /opt/adguardhome/conf
+    depends_on:
+      adguard-home-setup:
+        condition: service_completed_successfully
+
+  # Without a config, AdGuard Home opens a setup wizard that moves the admin page to a port
+  # this app does not publish, and anyone reaching it first picks the login. So the first
+  # start writes a config instead: admin page on 3000, and an admin login with the password
+  # typed at install or one generated per install. Runs once and exits.
+  adguard-home-setup:
+    image: httpd:2.4.72-alpine
+    container_name: adguard-home-setup
+    restart: "no"
+    environment:
+      ADGUARD_PASSWORD: ${ADGUARD_PASSWORD:-}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        c=/conf/AdGuardHome.yaml
+        [ -s "$$c" ] && exit 0
+        p="$$ADGUARD_PASSWORD"
+        if [ -z "$$p" ]; then
+          read -r u < /proc/sys/kernel/random/uuid
+          p="$${u%%-*}$${u##*-}"
+          echo "$$p" > /conf/password.txt
+        fi
+        h="$$(htpasswd -nbB admin "$$p" | cut -d: -f2-)"
+        printf '%s\n' 'http:' '  address: 0.0.0.0:3000' 'users:' '  - name: admin' "    password: $$h" \
+          'dns:' '  bind_hosts:' '    - 0.0.0.0' '  port: 53' 'schema_version: 35' > "$$c"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/conf
+        target: /conf

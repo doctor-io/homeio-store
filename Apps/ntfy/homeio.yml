@@ -1,0 +1,32 @@
+id: ntfy
+name: ntfy
+tagline:
+  en: Send push notifications to your phone from anything.
+  fr: Envoyez des notifications sur votre téléphone depuis n'importe quoi.
+description:
+  en: |
+    ntfy delivers push notifications to your phone or browser. Scripts, backups, cameras and
+    apps such as Uptime Kuma or Home Assistant send a simple web request to a topic, and
+    every device subscribed to it gets the message. Reading and sending need an account:
+    sign in as admin with the password below (leave it empty and one is generated into
+    password.txt in the app's folder), and use the same login in the ntfy app for Android
+    or iOS after adding your server's address.
+  fr: |
+    ntfy envoie des notifications sur votre téléphone ou votre navigateur. Scripts,
+    sauvegardes, caméras et apps comme Uptime Kuma ou Home Assistant envoient une simple
+    requête web vers un sujet, et chaque appareil abonné reçoit le message. Lire et envoyer
+    demandent un compte : connectez-vous en admin avec le mot de passe ci-dessous (laissez-le
+    vide et il est généré dans password.txt, dans le dossier de l'app), et utilisez le même
+    identifiant dans l'app ntfy pour Android ou iOS après avoir ajouté l'adresse de votre
+    serveur.
+category: productivity
+developer: Philipp Heckel
+website: https://ntfy.sh
+main: ntfy
+port: 80
+env:
+  NTFY_ADMIN_PASSWORD:
+    label: { en: Admin password, fr: Mot de passe admin }
+    description:
+      en: For the admin account. Leave empty to get a random one, saved in password.txt in the app's folder.
+      fr: Pour le compte admin. Laissez vide pour en obtenir un au hasard, enregistré dans password.txt dans le dossier de l'app.

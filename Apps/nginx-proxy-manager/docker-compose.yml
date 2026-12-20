@@ -1,0 +1,29 @@
+name: nginx-proxy-manager
+services:
+  nginx-proxy-manager:
+    image: jc21/nginx-proxy-manager:2.17.1
+    container_name: nginx-proxy-manager
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      PUID: "1000"
+      PGID: "1000"
+    # 81 is the admin page; 80 and 443 carry the proxied traffic. Homeio holds the
+    # server's own 80 and 443, so these go to 8880 and 8445.
+    ports:
+      - target: 81
+        published: "8112"
+        protocol: tcp
+      - target: 80
+        published: "8880"
+        protocol: tcp
+      - target: 443
+        published: "8445"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+      - type: bind
+        source: /DATA/AppData/$AppID/letsencrypt
+        target: /etc/letsencrypt

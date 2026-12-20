@@ -1,0 +1,24 @@
+id: homepage
+name: Homepage
+tagline:
+  en: A start page for all your self-hosted apps.
+  fr: Une page d'accueil pour toutes vos apps auto-hébergées.
+description:
+  en: |
+    Homepage is a fast dashboard that gathers links to your apps, bookmarks and live widgets
+    (weather, disk space, Sonarr queue, Pi-hole stats and many more) on one page. It is set
+    up with YAML files in the config folder of the app: services.yaml for your apps,
+    widgets.yaml for the top bar, settings.yaml for the look. The page has no login, so
+    anyone on your network can open it; keep secrets out of the files.
+  fr: |
+    Homepage est un tableau de bord rapide qui réunit les liens vers vos apps, vos favoris et
+    des widgets en direct (météo, espace disque, file Sonarr, statistiques Pi-hole et bien
+    d'autres) sur une seule page. Il se règle avec des fichiers YAML dans le dossier config
+    de l'app : services.yaml pour vos apps, widgets.yaml pour la barre du haut, settings.yaml
+    pour l'apparence. La page n'a pas de connexion : toute personne sur votre réseau peut
+    l'ouvrir ; ne mettez pas de secrets dans les fichiers.
+category: productivity
+developer: gethomepage
+website: https://gethomepage.dev
+main: homepage
+port: 3000

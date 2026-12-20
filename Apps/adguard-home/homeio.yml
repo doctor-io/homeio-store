@@ -1,0 +1,34 @@
+id: adguard-home
+name: AdGuard Home
+tagline:
+  en: Block ads and trackers on your whole network.
+  fr: Bloquez pubs et traqueurs sur tout votre réseau.
+description:
+  en: |
+    AdGuard Home is a DNS server that refuses ads, trackers and known malware for every
+    device at home, with no app to install on them. It can also encrypt DNS (DNS-over-HTTPS)
+    and filter per device. Once it runs, set your server's address as the DNS server in your
+    router, or on one device to try it first. Sign in as admin with the password below;
+    leave it empty and one is generated into password.txt in the app's conf folder. It
+    needs port 53 on the server, so it cannot run next to Pi-hole, and on Ubuntu
+    systemd-resolved holds that port until you turn off its stub listener.
+  fr: |
+    AdGuard Home est un serveur DNS qui refuse pubs, traqueurs et logiciels malveillants
+    connus pour tous les appareils de la maison, sans rien installer dessus. Il sait aussi
+    chiffrer le DNS (DNS-over-HTTPS) et filtrer appareil par appareil. Une fois lancé,
+    indiquez l'adresse de votre serveur comme serveur DNS dans votre box, ou sur un seul
+    appareil pour essayer. Connectez-vous en admin avec le mot de passe ci-dessous ;
+    laissez-le vide et il est généré dans password.txt, dans le dossier conf de l'app. Il a
+    besoin du port 53 du serveur : il ne peut pas tourner à côté de Pi-hole, et sur Ubuntu
+    systemd-resolved garde ce port tant que son écouteur local n'est pas désactivé.
+category: networking
+developer: AdGuard
+website: https://adguard.com/adguard-home/overview.html
+main: adguard-home
+port: 3000
+env:
+  ADGUARD_PASSWORD:
+    label: { en: Admin password, fr: Mot de passe admin }
+    description:
+      en: For the admin page. Leave empty to get a random one, saved in password.txt in the app's conf folder.
+      fr: Pour la page d'administration. Laissez vide pour en obtenir un au hasard, enregistré dans password.txt dans le dossier conf de l'app.
