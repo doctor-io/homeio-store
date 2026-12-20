@@ -1,7 +1,7 @@
 name: home-assistant
 services:
   home-assistant:
-    image: ghcr.io/home-assistant/home-assistant:2026.10.0
+    image: ghcr.io/home-assistant/home-assistant:2026.12.3
     container_name: home-assistant
     restart: unless-stopped
     # Discovery (mDNS, SSDP, HomeKit, Cast) needs the host network, as the official

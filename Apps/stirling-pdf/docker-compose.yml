@@ -1,7 +1,7 @@
 name: stirling-pdf
 services:
   stirling-pdf:
-    image: stirlingtools/stirling-pdf:3.1.0
+    image: stirlingtools/stirling-pdf:3.6.2
     container_name: stirling-pdf
     restart: unless-stopped
     # Its default sign-in is admin / stirling for everyone, so the sign-in is

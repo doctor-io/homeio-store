@@ -1,7 +1,7 @@
 name: actual-budget
 services:
   actual-budget:
-    image: actualbudget/actual-server:26.10.0
+    image: actualbudget/actual-server:26.12.0
     container_name: actual-budget
     restart: unless-stopped
     ports:
