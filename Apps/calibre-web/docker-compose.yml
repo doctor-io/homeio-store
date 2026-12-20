@@ -1,0 +1,44 @@
+name: calibre-web
+services:
+  calibre-web:
+    image: lscr.io/linuxserver/calibre-web:0.6.28
+    container_name: calibre-web
+    restart: unless-stopped
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: ${TZ:-UTC}
+      CALIBRE_WEB_PASSWORD: ${CALIBRE_WEB_PASSWORD:-}
+    # Calibre-Web creates admin / admin123 on its own. Before the first start the admin
+    # password is set instead: the one typed at install, or one generated per install.
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        if [ ! -f /config/.admin-password-set ]; then
+          p="$$CALIBRE_WEB_PASSWORD"
+          if [ -z "$$p" ]; then
+            read -r u < /proc/sys/kernel/random/uuid
+            # Calibre-Web asks for upper and lower case, a digit and a symbol.
+            p="Hm-$${u%%-*}$${u##*-}7"
+            echo "$$p" > /config/password.txt
+          fi
+          if ! (cd /app/calibre-web && /lsiopy/bin/python3 cps.py -p /config/app.db -s "admin:$$p"); then
+            echo "The admin password was refused: use 8 characters or more, with upper and lower case, a digit and a symbol." >&2
+            exit 1
+          fi
+          touch /config/.admin-password-set
+          chown -R 1000:1000 /config
+        fi
+        unset CALIBRE_WEB_PASSWORD
+        exec /init
+    ports:
+      - target: 8083
+        published: "8110"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+      - type: bind
+        source: /DATA/Media/Books
+        target: /books

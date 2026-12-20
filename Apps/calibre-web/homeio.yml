@@ -1,0 +1,32 @@
+id: calibre-web
+name: Calibre-Web
+tagline:
+  en: Browse, read and download your ebook library.
+  fr: Parcourez, lisez et téléchargez votre bibliothèque d'ebooks.
+description:
+  en: |
+    Calibre-Web gives your Calibre ebook library a clean web interface: browse by author or
+    series, read in the browser, send books to a Kindle or a Kobo, and download them on any
+    device. It needs an existing Calibre library (the folder holding metadata.db): put it in
+    Media/Books on your server, then enter /books on the first screen. Sign in as admin with
+    the password below; leave it empty and one is generated into password.txt in the app's
+    folder.
+  fr: |
+    Calibre-Web donne à votre bibliothèque d'ebooks Calibre une interface web soignée :
+    parcourir par auteur ou série, lire dans le navigateur, envoyer les livres vers une
+    Kindle ou une Kobo, et les télécharger sur n'importe quel appareil. Il lui faut une
+    bibliothèque Calibre existante (le dossier qui contient metadata.db) : placez-la dans
+    Media/Books sur votre serveur, puis indiquez /books au premier écran. Connectez-vous en
+    admin avec le mot de passe ci-dessous ; laissez-le vide et il est généré dans
+    password.txt, dans le dossier de l'app.
+category: media
+developer: janeczku
+website: https://github.com/janeczku/calibre-web
+main: calibre-web
+port: 8083
+env:
+  CALIBRE_WEB_PASSWORD:
+    label: { en: Admin password, fr: Mot de passe admin }
+    description:
+      en: For the admin account, 8 characters or more with upper and lower case, a digit and a symbol. Leave empty to get a random one, saved in password.txt in the app's folder.
+      fr: Pour le compte admin, 8 caractères ou plus avec majuscules et minuscules, un chiffre et un symbole. Laissez vide pour en obtenir un au hasard, enregistré dans password.txt dans le dossier de l'app.
