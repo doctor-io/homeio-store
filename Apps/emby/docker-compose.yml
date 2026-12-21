@@ -1,0 +1,21 @@
+name: emby
+services:
+  emby:
+    image: emby/embyserver:4.10.3.0
+    container_name: emby
+    restart: unless-stopped
+    environment:
+      UID: "1000"
+      GID: "1000"
+      TZ: ${TZ:-UTC}
+    ports:
+      - target: 8096
+        published: "8099"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+      - type: bind
+        source: /DATA/Media
+        target: /media

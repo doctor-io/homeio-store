@@ -1,0 +1,24 @@
+id: emby
+name: Emby
+tagline:
+  en: Your films, shows and music, streamed to every screen.
+  fr: Vos films, séries et musique, diffusés sur tous vos écrans.
+description:
+  en: |
+    Emby is a media server. It builds a library with posters and details from your films,
+    series, music and photos, and streams them to a browser or to the Emby apps for TVs,
+    phones and consoles. The first person to open it creates the admin account; put your
+    files in the Media folder of your server. Some extras, such as hardware transcoding
+    and offline downloads, need an Emby Premiere subscription.
+  fr: |
+    Emby est un serveur multimédia. Il construit une bibliothèque avec affiches et détails
+    à partir de vos films, séries, musique et photos, et la diffuse dans un navigateur ou
+    dans les apps Emby pour TV, téléphones et consoles. La première personne qui l'ouvre
+    crée le compte administrateur ; placez vos fichiers dans le dossier Media de votre
+    serveur. Certains extras, comme le transcodage matériel et le téléchargement hors
+    ligne, demandent un abonnement Emby Premiere.
+category: media
+developer: Emby
+website: https://emby.media
+main: emby
+port: 8096
