@@ -4,10 +4,10 @@ services:
     image: jc21/nginx-proxy-manager:2.17.1
     container_name: nginx-proxy-manager
     restart: unless-stopped
+    # No PUID/PGID: the image makes its log folders as root and skips the chown when /data
+    # already belongs to that user, as it does on Homeio, so nginx could not start.
     environment:
       TZ: ${TZ:-UTC}
-      PUID: "1000"
-      PGID: "1000"
     # 81 is the admin page; 80 and 443 carry the proxied traffic. Homeio holds the
     # server's 80, and 443 once it has a domain, so these go to 8880 and 8445.
     ports:
