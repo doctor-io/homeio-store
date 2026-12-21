@@ -1,7 +1,7 @@
 name: immich
 services:
   immich:
-    image: ghcr.io/immich-app/immich-server:v3.3.0
+    image: ghcr.io/immich-app/immich-server:v4.0.0
     container_name: immich
     restart: unless-stopped
     entrypoint: ["/bin/bash", "-c"]
@@ -25,6 +25,9 @@ services:
       - type: bind
         source: /DATA/AppData/$AppID/secrets
         target: /secrets
+      - type: bind
+        source: /DATA/AppData/$AppID/cache
+        target: /cache
     depends_on:
       immich-db:
         condition: service_healthy
@@ -32,7 +35,7 @@ services:
         condition: service_started
 
   immich-machine-learning:
-    image: ghcr.io/immich-app/immich-machine-learning:v3.3.0
+    image: ghcr.io/immich-app/immich-machine-learning:v4.0.0
     container_name: immich-machine-learning
     restart: unless-stopped
     volumes:
