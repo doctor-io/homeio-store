@@ -1,0 +1,27 @@
+id: tapedeck
+name: "Tapedeck"
+tagline:
+  en: "Search, play and keep music from your own server."
+  fr: "Cherchez, écoutez et gardez votre musique sur votre propre serveur."
+description:
+  en: |
+    Tapedeck is a self-hosted music player and library manager. Search the YouTube Music
+    catalog, play songs without ads, and keep the ones you like: they are saved to your
+    Media/Music folder, tagged and with their cover, so Navidrome and other players find them.
+    It needs no Google or Spotify account. The web app works on a phone and can be added to the
+    Home Screen. On the first visit from your home network you create the owner login; it asks
+    for a one-time setup code, which you find in the app's logs ("First-run setup code").
+  fr: |
+    Tapedeck est un lecteur de musique auto-hébergé qui gère aussi votre bibliothèque. Cherchez
+    dans le catalogue de YouTube Music, écoutez sans publicité et gardez les morceaux que vous
+    aimez : ils sont enregistrés dans votre dossier Media/Music, avec leurs tags et leur pochette,
+    pour que Navidrome et les autres lecteurs les trouvent. Aucun compte Google ou Spotify n'est
+    nécessaire. L'app web fonctionne sur téléphone et s'ajoute à l'écran d'accueil. À la première
+    visite depuis votre réseau local, vous créez le compte propriétaire : un code de
+    configuration à usage unique vous est demandé, que vous trouverez dans les journaux de l'app
+    (« First-run setup code »).
+category: media
+developer: "toolcallsdev"
+website: https://gettapedeck.pages.dev
+main: tapedeck
+port: 4540
