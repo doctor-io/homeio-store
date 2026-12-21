@@ -102,9 +102,15 @@ for (const id of ids) {
 
   // Bind mounts go to a temp folder and the web port moves out of the way, so
   // the test cannot collide with anything already running on this machine.
+  // The other ports get a random one: 53 is taken on GitHub's runners.
+  let webPort = true;
   const compose = original
     .replaceAll("/DATA/AppData", tmp)
-    .replace(/published: "\d+"/, `published: "${hostPort}"`)
+    .replace(/^\s*published: "\d+"\n/gm, (line) => {
+      if (!webPort) return "";
+      webPort = false;
+      return line.replace(/\d+/, hostPort);
+    })
     .replace(/^\s*container_name: .*\n/m, "");
   const composePath = path.join(tmp, "docker-compose.yml");
   writeFileSync(composePath, compose);
@@ -113,7 +119,7 @@ for (const id of ids) {
 
   try {
     console.log(`${id}: pulling and starting`);
-    docker(["compose", "-p", project, "-f", composePath, "up", "-d", "--pull", "missing"], { env });
+    docker(["compose", "-p", project, "-f", composePath, "up", "-d", "--quiet-pull", "--pull", "missing"], { env });
     const scheme = meta.scheme ?? "http";
     // Self-hosted apps on https mostly carry a certificate nobody signed.
     if (scheme === "https") process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
