@@ -1,0 +1,54 @@
+name: paperless-ngx
+services:
+  paperless-ngx:
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.2
+    container_name: paperless-ngx
+    restart: unless-stopped
+    environment:
+      PAPERLESS_REDIS: redis://paperless-ngx-redis:6379
+      PAPERLESS_TIME_ZONE: ${TZ:-UTC}
+      PAPERLESS_OCR_LANGUAGE: ${PAPERLESS_OCR_LANGUAGE:-eng}
+      PAPERLESS_ADMIN_USER: admin
+      PAPERLESS_ADMIN_PASSWORD: ${PAPERLESS_ADMIN_PASSWORD:-}
+      USERMAP_UID: "1000"
+      USERMAP_GID: "1000"
+    # The secret key and the admin password are made per install on first start and kept
+    # in the data folder, so no two servers share them.
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        d=/usr/src/paperless/data
+        mkdir -p "$$d"
+        new() { read -r a < /proc/sys/kernel/random/uuid; read -r b < /proc/sys/kernel/random/uuid; echo "$${a//-/}$${b//-/}"; }
+        [ -s "$$d/secret_key" ] || new > "$$d/secret_key"
+        export PAPERLESS_SECRET_KEY="$$(cat $$d/secret_key)"
+        if [ -z "$$PAPERLESS_ADMIN_PASSWORD" ]; then
+          [ -s "$$d/password.txt" ] || { p="$$(new)"; echo "$${p:0:16}" > "$$d/password.txt"; }
+          export PAPERLESS_ADMIN_PASSWORD="$$(cat $$d/password.txt)"
+        fi
+        exec /init
+    ports:
+      - target: 8000
+        published: "8107"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /usr/src/paperless/data
+      - type: bind
+        source: /DATA/AppData/$AppID/media
+        target: /usr/src/paperless/media
+      - type: bind
+        source: /DATA/AppData/$AppID/consume
+        target: /usr/src/paperless/consume
+      - type: bind
+        source: /DATA/AppData/$AppID/export
+        target: /usr/src/paperless/export
+    depends_on:
+      - paperless-ngx-redis
+
+  # Task queue, only reachable from this stack.
+  paperless-ngx-redis:
+    image: docker.io/library/redis:8
+    container_name: paperless-ngx-redis
+    restart: unless-stopped

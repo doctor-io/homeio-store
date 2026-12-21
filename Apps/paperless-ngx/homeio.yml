@@ -1,0 +1,37 @@
+id: paperless-ngx
+name: Paperless-ngx
+tagline:
+  en: Scan, sort and search every paper document.
+  fr: Numérisez, classez et retrouvez tous vos papiers.
+description:
+  en: |
+    Paperless-ngx turns your paper documents into a searchable archive. Drop scans or PDFs
+    into the consume folder of the app (or upload them in the browser): it reads the text
+    with OCR, guesses the correspondent, type and tags, and keeps the original next to an
+    archived PDF. Sign in as admin with the password below; leave it empty and one is
+    generated into password.txt in the app's data folder. OCR reads English by default;
+    set the languages to add others, such as eng+fra.
+  fr: |
+    Paperless-ngx transforme vos papiers en archive où tout se retrouve. Déposez des scans
+    ou des PDF dans le dossier consume de l'app (ou envoyez-les depuis le navigateur) : il
+    lit le texte par OCR, devine le correspondant, le type et les étiquettes, et garde
+    l'original à côté d'un PDF archivé. Connectez-vous en admin avec le mot de passe
+    ci-dessous ; laissez-le vide et il est généré dans password.txt, dans le dossier data
+    de l'app. L'OCR lit l'anglais par défaut ; indiquez les langues pour en ajouter, par
+    exemple eng+fra.
+category: productivity
+developer: Paperless-ngx
+website: https://docs.paperless-ngx.com
+main: paperless-ngx
+port: 8000
+env:
+  PAPERLESS_ADMIN_PASSWORD:
+    label: { en: Admin password, fr: Mot de passe admin }
+    description:
+      en: For the admin account. Leave empty to get a random one, saved in password.txt in the app's data folder.
+      fr: Pour le compte admin. Laissez vide pour en obtenir un au hasard, enregistré dans password.txt dans le dossier data de l'app.
+  PAPERLESS_OCR_LANGUAGE:
+    label: { en: OCR languages, fr: Langues de l'OCR }
+    description:
+      en: Tesseract codes joined with +, for example eng+fra or deu.
+      fr: Codes Tesseract reliés par +, par exemple fra+eng ou deu.
