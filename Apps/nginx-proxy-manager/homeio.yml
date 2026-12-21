@@ -7,15 +7,15 @@ description:
   en: |
     Nginx Proxy Manager puts your apps behind your own domain names, such as
     photos.example.com, and gets free Let's Encrypt certificates for them, all from a web
-    page. Homeio already uses ports 80 and 443 on the server, so the proxy answers on 8880
-    (HTTP) and 8445 (HTTPS): in your router, forward the outside ports 80 and 443 to those
+    page. Homeio itself uses port 80 on the server, and 443 once you give it a domain, so the
+    proxy answers on 8880 (HTTP) and 8445 (HTTPS): in your router, forward the outside ports 80 and 443 to those
     two ports of your server. The first person to open the admin page creates the admin
     account.
   fr: |
     Nginx Proxy Manager place vos apps derrière vos propres noms de domaine, comme
     photos.exemple.fr, et obtient pour elles des certificats Let's Encrypt gratuits, le tout
-    depuis une page web. Homeio utilise déjà les ports 80 et 443 du serveur : le proxy
-    répond donc sur 8880 (HTTP) et 8445 (HTTPS). Dans votre box, redirigez les ports
+    depuis une page web. Homeio utilise le port 80 du serveur, et le 443 dès qu'il a un
+    domaine : le proxy répond donc sur 8880 (HTTP) et 8445 (HTTPS). Dans votre box, redirigez les ports
     extérieurs 80 et 443 vers ces deux ports de votre serveur. La première personne qui
     ouvre la page d'administration crée le compte administrateur.
 category: networking

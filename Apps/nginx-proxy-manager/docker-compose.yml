@@ -9,7 +9,7 @@ services:
       PUID: "1000"
       PGID: "1000"
     # 81 is the admin page; 80 and 443 carry the proxied traffic. Homeio holds the
-    # server's own 80 and 443, so these go to 8880 and 8445.
+    # server's 80, and 443 once it has a domain, so these go to 8880 and 8445.
     ports:
       - target: 81
         published: "8112"
