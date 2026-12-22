@@ -1,7 +1,7 @@
 name: matter-server
 services:
   matter-server:
-    image: ghcr.io/matter-js/matterjs-server:1.6.1
+    image: ghcr.io/matter-js/matterjs-server:1.6.2
     container_name: matter-server
     restart: unless-stopped
     # Matter finds and talks to devices over mDNS and IPv6 on the local network:
