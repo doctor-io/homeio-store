@@ -1,7 +1,7 @@
 name: ryot
 services:
   ryot:
-    image: ghcr.io/ignisda/ryot:v10.6.0
+    image: ghcr.io/ignisda/ryot:v10.6.8
     container_name: ryot
     restart: unless-stopped
     # Both secrets are made by the database on first start and kept in the secrets
