@@ -1,7 +1,7 @@
 name: paperless-ngx
 services:
   paperless-ngx:
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.2
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.3
     container_name: paperless-ngx
     restart: unless-stopped
     environment:
