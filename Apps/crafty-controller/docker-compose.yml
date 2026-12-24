@@ -1,7 +1,7 @@
 name: crafty-controller
 services:
   crafty-controller:
-    image: registry.gitlab.com/crafty-controller/crafty-4:4.11.0
+    image: registry.gitlab.com/crafty-controller/crafty-4:4.11.2
     container_name: crafty-controller
     restart: unless-stopped
     environment:
