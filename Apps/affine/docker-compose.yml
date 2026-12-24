@@ -36,7 +36,7 @@ services:
 
   # Only reachable from this stack, with a password of its own.
   affine-db:
-    image: pgvector/pgvector:0.8.1-pg16
+    image: pgvector/pgvector:0.8.7-pg16
     container_name: affine-db
     restart: unless-stopped
     entrypoint: ["/bin/sh", "-c"]
