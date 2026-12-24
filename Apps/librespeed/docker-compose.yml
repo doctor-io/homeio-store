@@ -1,7 +1,7 @@
 name: librespeed
 services:
   librespeed:
-    image: lscr.io/linuxserver/librespeed:6.3.0
+    image: lscr.io/linuxserver/librespeed:6.3.3
     container_name: librespeed
     restart: unless-stopped
     environment:
