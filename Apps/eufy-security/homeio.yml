@@ -34,11 +34,13 @@ main: eufy-security
 port: 3000
 env:
   USERNAME:
+    required: true
     label: { en: eufy account email, fr: E-mail du compte eufy }
     description:
       en: A second account your devices are shared with, not your main one (each start signs out the others).
       fr: Un second compte avec qui vos appareils sont partagés, pas votre compte principal (chaque démarrage déconnecte les autres).
   PASSWORD:
+    required: true
     label: { en: eufy account password, fr: Mot de passe du compte eufy }
     description:
       en: Password of that second account.

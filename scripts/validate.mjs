@@ -85,6 +85,7 @@ for (const id of appIds) {
       // The answers land in the stack's .env, so the compose must read them.
       if (!String(value).includes(`\${${key}`)) fail(id, `env ${key} must be written as \${${key}:-default} in the compose`);
     }
+    if (entry.required !== undefined && typeof entry.required !== "boolean") fail(id, `env ${key}: required must be true or false`);
     if (!isLocalized(entry.label) || !isLocalized(entry.description)) fail(id, `env ${key} needs label and description in en and fr`);
   }
 

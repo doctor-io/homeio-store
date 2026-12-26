@@ -25,7 +25,7 @@ Apps/<id>/
 | `main` | The compose service that has the web UI. |
 | `port` | Container port of the web UI, published by `main`. |
 | `scheme`, `index` | Optional, default `http` and `/`. |
-| `env` | Optional. `label` and `description` (`{ en, fr }`) for compose `environment` variables the user is asked to fill. |
+| `env` | Optional. `label` and `description` (`{ en, fr }`) for compose `environment` variables the user is asked to fill, in the order they are asked. `required: true` for one the app cannot start without. |
 
 ## Variables
 
