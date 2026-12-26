@@ -42,13 +42,13 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
-        c=/conf/AdGuardHome.yaml
+        c=/opt/adguardhome/conf/AdGuardHome.yaml
         [ -s "$$c" ] && exit 0
         p="$$ADGUARD_PASSWORD"
         if [ -z "$$p" ]; then
           read -r u < /proc/sys/kernel/random/uuid
           p="$${u%%-*}$${u##*-}"
-          echo "$$p" > /conf/password.txt
+          echo "$$p" > /opt/adguardhome/conf/password.txt
         fi
         h="$$(htpasswd -nbB admin "$$p" | cut -d: -f2-)"
         printf '%s\n' 'http:' '  address: 0.0.0.0:3000' 'users:' '  - name: admin' "    password: $$h" \
@@ -56,4 +56,6 @@ services:
     volumes:
       - type: bind
         source: /DATA/AppData/$AppID/conf
-        target: /conf
+        # Same path as in adguard-home: older Homeio versions name an app's folders after their
+        # path in the container, and two paths would give two folders.
+        target: /opt/adguardhome/conf
