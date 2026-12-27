@@ -1,0 +1,124 @@
+name: ghostfolio
+services:
+  ghostfolio:
+    image: ghostfolio/ghostfolio:3.110.1
+    container_name: ghostfolio
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 1m
+    user: "1000:1000"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        export ACCESS_TOKEN_SALT="$$(cat /secrets/access_token_salt)"
+        export JWT_SECRET_KEY="$$(cat /secrets/jwt_secret_key)"
+        export REDIS_PASSWORD="$$(cat /secrets/redis_password)"
+        export DATABASE_URL="postgresql://ghostfolio:$$(cat /secrets/postgres_password)@ghostfolio-db:5432/ghostfolio?connect_timeout=300"
+        exec /ghostfolio/entrypoint.sh
+    environment:
+      REDIS_HOST: ghostfolio-redis
+      REDIS_PORT: "6379"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+        read_only: true
+    depends_on:
+      ghostfolio-db:
+        condition: service_healthy
+      ghostfolio-redis:
+        condition: service_healthy
+    ports:
+      - target: 3333
+        published: "3333"
+        protocol: tcp
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:3333/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  ghostfolio-setup:
+    image: alpine:3.23
+    container_name: ghostfolio-setup
+    restart: "no"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        chown 0:1000 /secrets
+        chmod 0750 /secrets
+        for key in access_token_salt jwt_secret_key postgres_password redis_password; do
+          f="/secrets/$$key"
+          if [ ! -s "$$f" ]; then
+            od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > "$$f.tmp"
+            test "$$(wc -c < "$$f.tmp")" -eq 64
+            mv "$$f.tmp" "$$f"
+          fi
+          chown 0:1000 "$$f"
+          chmod 0440 "$$f"
+        done
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+
+  ghostfolio-db:
+    image: postgres:15-alpine
+    container_name: ghostfolio-db
+    restart: unless-stopped
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_READ_SEARCH, FOWNER, SETGID, SETUID]
+    security_opt: ["no-new-privileges:true"]
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        export POSTGRES_PASSWORD="$$(cat /secrets/postgres_password)"
+        exec docker-entrypoint.sh postgres
+    environment:
+      POSTGRES_DB: ghostfolio
+      POSTGRES_USER: ghostfolio
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/db
+        target: /var/lib/postgresql/data
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+        read_only: true
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d ghostfolio -U ghostfolio"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    depends_on:
+      ghostfolio-setup:
+        condition: service_completed_successfully
+
+  ghostfolio-redis:
+    image: redis:8-alpine
+    container_name: ghostfolio-redis
+    restart: unless-stopped
+    user: "999:1000"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        exec redis-server --requirepass "$$(cat /secrets/redis_password)"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+        read_only: true
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$(cat /secrets/redis_password) redis-cli ping | grep PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    depends_on:
+      ghostfolio-setup:
+        condition: service_completed_successfully

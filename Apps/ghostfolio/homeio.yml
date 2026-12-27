@@ -1,0 +1,23 @@
+id: ghostfolio
+name: Ghostfolio
+tagline:
+  en: Track your investments and portfolio performance.
+  fr: Suivez vos investissements et les performances de votre portefeuille.
+description:
+  en: |
+    Ghostfolio tracks stocks, funds and other investments in a private portfolio.
+    It runs with PostgreSQL and Redis and generates unique secrets for each install.
+    Create your first administrator account on a trusted network and keep its access
+    token safe. Portfolio records are stored locally; market quotes may come from
+    external data providers. Screenshots show fictitious example transactions.
+  fr: |
+    Ghostfolio suit les actions, fonds et autres investissements dans un portefeuille privé.
+    PostgreSQL et Redis utilisent des secrets uniques à chaque installation.
+    Créez le compte administrateur sur un réseau de confiance et conservez son jeton
+    d'accès. Les opérations du portefeuille sont stockées localement ; les cours peuvent
+    provenir de fournisseurs externes. Les captures montrent des opérations fictives.
+category: finance
+developer: Ghostfolio
+website: https://ghostfol.io
+main: ghostfolio
+port: 3333
