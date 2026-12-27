@@ -1,7 +1,7 @@
 name: affine
 services:
   affine:
-    image: ghcr.io/toeverything/affine:0.27.4
+    image: ghcr.io/toeverything/affine:0.27.5
     container_name: affine
     restart: unless-stopped
     # The database password is made by the database on first start and kept in the
