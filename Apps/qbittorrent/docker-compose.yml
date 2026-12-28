@@ -1,7 +1,7 @@
 name: qbittorrent
 services:
   qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:5.3.1
+    image: lscr.io/linuxserver/qbittorrent:5.3.2
     container_name: qbittorrent
     restart: unless-stopped
     # Out of the box qBittorrent answers 401 to any address but localhost:8080,
