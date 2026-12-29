@@ -1,0 +1,47 @@
+id: k7
+name: K7
+tagline:
+  en: A self-hosted media server for movies, series and music.
+  fr: Un serveur multimédia auto-hébergé pour films, séries et musique.
+description:
+  en: |
+    K7 streams your own movies, series and music to browsers and supported devices.
+    It uses the official K7 image with a separate PostgreSQL database and unique
+    secrets per installation. The setup token is in the K7 server logs; use it
+    to create the first administrator account. Add libraries under Administration,
+    Content, Libraries. The app’s own media folder under /DATA/AppData/k7/media
+    is mounted read-only at /media; put test media there from Homeio Files. With
+    Docker Engine 28 or newer, the web port defaults to loopback. Access it from
+    a local browser or SSH tunnel. To open K7 from other devices on a trusted LAN
+    only, set K7_BIND_IP to the server’s specific LAN IP; do not use a wildcard
+    bind address or forward the port from your router. For access outside a
+    trusted LAN, configure HTTPS and appropriate proxy trust. Hardware
+    transcoding is not configured in this template.
+  fr: |
+    K7 diffuse vos propres films, séries et musiques sur les navigateurs et appareils
+    compatibles. Il utilise l'image officielle K7 avec une base PostgreSQL séparée
+    et des secrets uniques par installation. Le jeton de configuration est dans
+    les journaux du serveur K7 ; utilisez-le pour créer le premier administrateur.
+    Ajoutez vos bibliothèques dans Administration, Contenu, Bibliothèques. Le dossier
+    média de l’application /DATA/AppData/k7/media est monté en lecture seule sous
+    /media ; placez des fichiers de test dedans via le gestionnaire de fichiers.
+    Avec Docker Engine 28 ou plus récent, le port web est limité par défaut à
+    l'interface locale : utilisez un navigateur local ou un tunnel SSH. Pour y
+    accéder depuis un réseau local de confiance uniquement, indiquez l'IP locale
+    précise du serveur dans K7_BIND_IP. N'utilisez pas d'adresse générique ni de
+    redirection de port sur le routeur. Pour l'accès hors de ce réseau, configurez
+    HTTPS et la confiance du proxy. Le transcodage matériel n'est pas
+    configuré dans ce modèle.
+category: media
+developer: Kaybi
+website: https://about.k7.kaybi.dev
+main: k7-server
+port: 7080
+env:
+  K7_BIND_IP:
+    label:
+      en: Local bind address (optional)
+      fr: Adresse d'écoute locale (facultative)
+    description:
+      en: Keep 127.0.0.1 for local access. On a trusted LAN only, enter the server's specific LAN IP. Never use a wildcard address.
+      fr: Gardez 127.0.0.1 pour un accès local. Sur un réseau de confiance uniquement, indiquez l’IP locale précise du serveur. N’utilisez jamais une adresse générique.

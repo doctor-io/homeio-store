@@ -1,0 +1,121 @@
+name: k7
+services:
+  k7-server:
+    image: ghcr.io/kaybi-gh/k7:1.21.1@sha256:1ce8e83b2b8804f77364d7745d213efc18f02361b4be5fef810e64fccf832082
+    container_name: k7-server
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    # Keep upstream root entrypoint: it fixes data ownership, then drops to UID/GID 911.
+    environment:
+      # Homeio exposes this in the install form to interpolate the published port.
+      K7_BIND_IP: ${K7_BIND_IP:-127.0.0.1}
+      Database__Provider: Postgres
+      Database__Server: k7-db
+      Database__Port: "5432"
+      Database__UserID: k7
+      Database__Name: k7
+      Database__Password__File: /db-secret/postgres_password
+      Security__ApiKeys__HashSecret__File: /api-secret/hash_secret
+      Security__ForceHttps: "false"
+      Security__TrustPrivateProxies: "false"
+      Authentication__Local__RegistrationEnabled: "false"
+      Paths__Config: /data/config
+      Paths__Metadatas: /data/metadatas
+      Paths__Logs: /data/logs
+      Paths__Transcoding: /data/transcoding
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+      - type: bind
+        source: /DATA/AppData/$AppID/db-secret
+        target: /db-secret
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/api-secret
+        target: /api-secret
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/media
+        target: /media
+        read_only: true
+    ports:
+      - target: 7080
+        published: "7080"
+        host_ip: ${K7_BIND_IP:-127.0.0.1}
+        protocol: tcp
+    depends_on:
+      k7-db:
+        condition: service_healthy
+      k7-setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:7080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  k7-setup:
+    image: alpine:3.23
+    container_name: k7-setup
+    restart: "no"
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: ["no-new-privileges:true"]
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        for f in /db-secret/postgres_password /api-secret/hash_secret; do
+          dir="$${f%/*}"
+          chown 0:911 "$$dir"
+          chmod 0750 "$$dir"
+          test ! -L "$$f"
+          if [ ! -e "$$f" ]; then
+            tmp="$$(mktemp "$$dir/.secret.XXXXXX")"
+            od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > "$$tmp"
+            test "$$(wc -c < "$$tmp")" -eq 64
+            mv "$$tmp" "$$f"
+          fi
+          test -f "$$f"
+          test "$$(wc -c < "$$f")" -eq 64
+          grep -Eq '^[0-9a-f]{64}$$' "$$f"
+          chown 0:911 "$$f"
+          chmod 0440 "$$f"
+        done
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/db-secret
+        target: /db-secret
+      - type: bind
+        source: /DATA/AppData/$AppID/api-secret
+        target: /api-secret
+
+  k7-db:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    container_name: k7-db
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    # PostgreSQL 18 persists the major-version subdirectory beneath this mount.
+    environment:
+      POSTGRES_DB: k7
+      POSTGRES_USER: k7
+      POSTGRES_PASSWORD_FILE: /db-secret/postgres_password
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/db
+        target: /var/lib/postgresql
+      - type: bind
+        source: /DATA/AppData/$AppID/db-secret
+        target: /db-secret
+        read_only: true
+    depends_on:
+      k7-setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-d", "k7", "-U", "k7"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
