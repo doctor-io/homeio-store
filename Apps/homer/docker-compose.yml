@@ -1,7 +1,7 @@
 name: homer
 services:
   homer:
-    image: b4bz/homer:v26.08.3
+    image: b4bz/homer:v26.12.4
     container_name: homer
     restart: unless-stopped
     user: "1000:1000"
