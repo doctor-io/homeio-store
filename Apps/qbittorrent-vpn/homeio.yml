@@ -1,0 +1,36 @@
+id: qbittorrent-vpn
+name: "qBittorrent + NordVPN"
+tagline:
+  en: "qBittorrent that only reaches the internet through NordVPN."
+  fr: "qBittorrent qui ne sort sur Internet que par NordVPN."
+description:
+  en: "qBittorrent with NordVPN in front of it: every download goes through the VPN, and when the VPN is down nothing gets out. It needs a NordVPN subscription; other providers are not supported. Sign in as admin. Files land in Media/Downloads, where Sonarr and Radarr can file them without a second copy: give them your server's address and port 8103. If downloads do not start, open the app's logs: AUTH_FAILED means the NordVPN codes are wrong."
+  fr: "qBittorrent derrière NordVPN : tous les téléchargements passent par le VPN, et si le VPN tombe, rien ne sort. Il faut un abonnement NordVPN ; les autres fournisseurs ne sont pas pris en charge. Connectez-vous avec l'identifiant admin. Les fichiers arrivent dans Media/Downloads, où Sonarr et Radarr peuvent les ranger sans deuxième copie : donnez-leur l'adresse de votre serveur et le port 8103. Si rien ne se télécharge, ouvrez les journaux de l'app : AUTH_FAILED veut dire que les codes NordVPN sont faux."
+category: media
+developer: "qBittorrent, Gluetun"
+website: https://www.qbittorrent.org
+main: gluetun
+port: 8080
+env:
+  OPENVPN_USER:
+    required: true
+    label: { en: NordVPN service username, fr: Identifiant de service NordVPN }
+    description:
+      en: "Not your email. On my.nordaccount.com: NordVPN, Set up NordVPN manually, Service credentials."
+      fr: "Pas votre e-mail. Sur my.nordaccount.com : NordVPN, Set up NordVPN manually, Service credentials."
+  OPENVPN_PASSWORD:
+    required: true
+    label: { en: NordVPN service password, fr: Mot de passe de service NordVPN }
+    description:
+      en: Shown just below the service username. Not your NordVPN password.
+      fr: Affiché juste sous l'identifiant de service. Pas votre mot de passe NordVPN.
+  QBITTORRENT_PASSWORD:
+    label: { en: qBittorrent password, fr: Mot de passe qBittorrent }
+    description:
+      en: For the admin account. Leave empty to get a random one, saved in password.txt in the app's config folder.
+      fr: Pour le compte admin. Laissez vide pour en obtenir un au hasard, enregistré dans password.txt dans le dossier config de l'app.
+  SERVER_COUNTRIES:
+    label: { en: VPN country, fr: Pays du VPN }
+    description:
+      en: In English, for example Switzerland or Netherlands.
+      fr: En anglais, par exemple Switzerland ou Netherlands.

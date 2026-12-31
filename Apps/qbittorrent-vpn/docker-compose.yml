@@ -1,0 +1,75 @@
+name: qbittorrent-vpn
+services:
+  gluetun:
+    image: qmcgaw/gluetun:v3.41.4
+    container_name: qbittorrent-vpn
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      VPN_SERVICE_PROVIDER: nordvpn
+      VPN_TYPE: openvpn
+      OPENVPN_USER: ${OPENVPN_USER:-}
+      OPENVPN_PASSWORD: ${OPENVPN_PASSWORD:-}
+      SERVER_COUNTRIES: ${SERVER_COUNTRIES:-Switzerland}
+      SERVER_CATEGORIES: P2P
+      # NordVPN's server addresses change: refresh the list every day.
+      UPDATER_PERIOD: 24h
+      # Read by qBittorrent below; Homeio only asks for what the main service lists.
+      QBITTORRENT_PASSWORD: ${QBITTORRENT_PASSWORD:-}
+    ports:
+      # qBittorrent lives in this container's network, so its page opens here.
+      - target: 8080
+        published: "8103"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/gluetun
+        target: /gluetun
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:5.3.2
+    container_name: qbittorrent-vpn-client
+    restart: unless-stopped
+    # No network of its own: when the VPN is down, nothing gets out.
+    network_mode: service:gluetun
+    # First start only. The password qBittorrent makes up goes to logs Homeio does
+    # not show, so set one here. Without the host check off, the page answers 401 to
+    # any address but localhost. Downloads stay on the library's own mount, so Sonarr
+    # and Radarr file them with a hard link instead of a second copy.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        if [ ! -f /config/qBittorrent/qBittorrent.conf ]; then
+        python3 - <<'PY'
+        import base64, hashlib, os, secrets
+        password = os.environ.get("QBITTORRENT_PASSWORD")
+        if not password:
+            password = secrets.token_urlsafe(12)
+            with open(os.open("/config/password.txt", os.O_CREAT | os.O_WRONLY | os.O_TRUNC, 0o600), "w") as f:
+                f.write(password + "\n")
+        salt = os.urandom(16)
+        key = hashlib.pbkdf2_hmac("sha512", password.encode(), salt, 100000)
+        b64 = lambda data: base64.b64encode(data).decode()
+        os.makedirs("/config/qBittorrent", exist_ok=True)
+        with open("/config/qBittorrent/qBittorrent.conf", "w") as f:
+            f.write("[BitTorrent]\nSession\\DefaultSavePath=/media/Downloads\n\n[Preferences]\nWebUI\\HostHeaderValidation=false\n")
+            f.write(f'WebUI\\Password_PBKDF2="@ByteArray({b64(salt)}:{b64(key)})"\n')
+        PY
+        chown -R 1000:1000 /config
+        fi
+        exec /init
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      WEBUI_PORT: "8080"
+      QBITTORRENT_PASSWORD: ${QBITTORRENT_PASSWORD:-}
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+      - type: bind
+        source: /DATA/Media
+        target: /media
