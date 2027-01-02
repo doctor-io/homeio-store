@@ -1,7 +1,7 @@
 name: k7
 services:
   k7-server:
-    image: ghcr.io/kaybi-gh/k7:1.21.1@sha256:1ce8e83b2b8804f77364d7745d213efc18f02361b4be5fef810e64fccf832082
+    image: ghcr.io/kaybi-gh/k7:1.22.0@sha256:a09f16d8bfe3f5453ffb1177855bf67f814a6d3e33acca2d4e2a6c8e3c0841e0
     container_name: k7-server
     restart: unless-stopped
     security_opt: ["no-new-privileges:true"]
