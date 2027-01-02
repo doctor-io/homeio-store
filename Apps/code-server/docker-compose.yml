@@ -1,7 +1,7 @@
 name: code-server
 services:
   code-server:
-    image: codercom/code-server:4.141.0
+    image: codercom/code-server:4.151.0
     container_name: code-server
     restart: unless-stopped
     # The bind mounts below are created by Docker as root; code-server runs as
