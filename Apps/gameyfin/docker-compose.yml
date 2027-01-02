@@ -1,7 +1,7 @@
 name: gameyfin
 services:
   gameyfin:
-    image: ghcr.io/gameyfin/gameyfin:2.4.0
+    image: ghcr.io/gameyfin/gameyfin:2.8.3
     container_name: gameyfin
     restart: unless-stopped
     # Gameyfin refuses to start without a key of its own. One shared by every
