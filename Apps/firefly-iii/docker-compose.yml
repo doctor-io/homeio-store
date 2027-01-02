@@ -1,7 +1,7 @@
 name: firefly-iii
 services:
   firefly-iii:
-    image: fireflyiii/core:version-6.7.24
+    image: fireflyiii/core:version-6.7.25
     container_name: firefly-iii
     restart: unless-stopped
     user: "33:33"
