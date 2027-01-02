@@ -42,7 +42,7 @@ services:
       start_period: 60s
 
   ghostfolio-setup:
-    image: alpine:3.23
+    image: alpine:3.25
     container_name: ghostfolio-setup
     restart: "no"
     entrypoint: ["/bin/sh", "-ec"]

@@ -57,7 +57,7 @@ services:
       start_period: 60s
 
   k7-setup:
-    image: alpine:3.23
+    image: alpine:3.25
     container_name: k7-setup
     restart: "no"
     network_mode: none
